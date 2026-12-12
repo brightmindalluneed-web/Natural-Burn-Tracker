@@ -108,6 +108,7 @@ const progressText = document.getElementById('progress');
 const wowPopup = document.getElementById('wowPopup');
 const wowStar = document.getElementById('wowStar');
 const topSection = document.getElementById('topSection');
+const STORAGE_KEY = 'naturalBurn21DayTracker_v1';
 
 const motivations = [
   "The first step is always the most powerful one. You are here. You are ready. Let's begin!",
@@ -146,11 +147,36 @@ for (let i = 0; i < 21; i++) {
   body.appendChild(tr);
 }
 
+function saveProgress() {
+  try {
+    const state = [...document.querySelectorAll('.circle')].map(c => c.classList.contains('checked') ? 1 : 0);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (!Array.isArray(state)) return;
+    const circles = document.querySelectorAll('.circle');
+    circles.forEach((c, idx) => {
+      c.classList.toggle('checked', Boolean(state[idx]));
+    });
+  } catch (e) {
+    // Ignore malformed saved data
+  }
+}
+
 /* attach handlers */
 function attachCircleHandlers() {
   document.querySelectorAll('.circle').forEach(c => {
     c.onclick = () => {
       c.classList.toggle('checked');
+      saveProgress();
       updateProgress();
       const row = c.closest('tr');
       const circles = row.querySelectorAll('.circle');
@@ -173,10 +199,16 @@ function updateProgress(){
 
 function resetProgress(){
   document.querySelectorAll('.circle').forEach(c => c.classList.remove('checked'));
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {
+    // Ignore storage restrictions
+  }
   updateProgress();
 }
 
 attachCircleHandlers();
+loadProgress();
 updateProgress();
 
 /* -------------------------
