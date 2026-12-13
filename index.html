@@ -71,7 +71,11 @@
 Keep daily records of your Habits by checking the circles.</div>
   <div class="banner">Smile ! Love ♥ Yourself !</div>
   <div class="controls">
-    <div class="left-controls"><button onclick="resetProgress()">Reset Progress</button></div>
+    <div class="left-controls">
+      <button type="button" onclick="resetProgress()">Reset Progress</button>
+      <button type="button" onclick="manualSave()">Save Progress</button>
+      <span id="saveStatus" style="margin-left:8px; color:goldenrod; font-size:0.9em;"></span>
+    </div>
     <div class="center-controls"><div id="progress">Progress: 0%</div></div>
     <div class="right-controls">
       <div class="wow-container">
@@ -153,6 +157,15 @@ function saveProgress() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
     // Ignore storage quota or private-mode restrictions
+  }
+}
+
+function manualSave() {
+  saveProgress();
+  const status = document.getElementById('saveStatus');
+  if (status) {
+    status.textContent = 'Saved!';
+    setTimeout(() => { status.textContent = ''; }, 2000);
   }
 }
 
