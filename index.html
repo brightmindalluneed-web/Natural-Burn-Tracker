@@ -7,7 +7,7 @@
 <style>
   /* --- page basics (unchanged look) --- */
   body { font-family:'Segoe UI',sans-serif; background:#f4f6f9; margin:0; padding:0; }
-  .top-section { position:-webkit-sticky; position:sticky; top:0; left:0; width:100%; box-sizing:border-box; z-index:1000; background:#002b5c; border-bottom:3px solid goldenrod; }
+  .top-section { position:-webkit-sticky; position:sticky; top:0; left:0; width:100%; min-width:100%; box-sizing:border-box; z-index:1000; background:#002b5c; border-bottom:3px solid goldenrod; }
   h1 { font-family:'Alex Brush',cursive; color:goldenrod; text-align:center; font-size:3em; margin:0; padding:15px 10px 5px; font-weight:bold; }
   .subtitle { text-align:center; font-family:'Caveat',cursive; font-size:1.6em; color:goldenrod; margin:0; padding-bottom:8px; font-weight:bold; line-height:1.35; white-space:pre-line; }
   .banner { text-align:center; font-family:'Caveat',cursive; font-size:1.8em; font-weight:bold; background:#002b5c; color:goldenrod; padding:10px; border-top:3px solid goldenrod; border-bottom:3px solid goldenrod; }
@@ -119,6 +119,7 @@ const progressText = document.getElementById('progress');
 const wowPopup = document.getElementById('wowPopup');
 const wowStar = document.getElementById('wowStar');
 const topSection = document.getElementById('topSection');
+const trackerTable = document.getElementById('trackerTable');
 const STORAGE_KEY = 'naturalBurn21DayTracker_v1';
 
 const motivations = [
@@ -232,16 +233,22 @@ loadProgress();
 updateProgress();
 
 /* -------------------------
-   Sticky header top calculation
+   Sticky header top + full width calculation
    ------------------------- */
-/* Set each <thead> <th> top so the sticky header sits exactly below the top-section */
 (function setHeaderTopDynamically(){
   const headerThs = document.querySelectorAll('thead th');
 
   function applyTop(){
+    const fullWidth = Math.max(
+      document.documentElement.clientWidth || 0,
+      trackerTable ? trackerTable.scrollWidth : 0
+    );
+    if (fullWidth > 0) {
+      topSection.style.minWidth = fullWidth + 'px';
+    }
+
     // compute exact rendered height of the top sticky section
     const height = topSection.offsetHeight || topSection.getBoundingClientRect().height || 0;
-    // apply small offset (1px) to avoid any hairline overlap
     const topValue = Math.ceil(height) + 0;
     headerThs.forEach(th => {
       th.style.top = topValue + 'px';
