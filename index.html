@@ -1,4 +1,5 @@
-<html lang="en">
+
+ <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -6,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat&display=swap" rel="stylesheet">
 <style>
   /* --- page basics (unchanged look) --- */
-  html, body { font-family:'Segoe UI',sans-serif; background:#f4f6f9; margin:0; padding:0; overflow-x:clip; }
+  body { font-family:'Segoe UI',sans-serif; background:#f4f6f9; margin:0; padding:0; }
   .top-section { position:-webkit-sticky; position:sticky; top:0; left:0; width:100%; box-sizing:border-box; z-index:1000; background:#002b5c; border-bottom:3px solid goldenrod; }
   h1 { font-family:'Alex Brush',cursive; color:goldenrod; text-align:center; font-size:3em; margin:0; padding:15px 10px 5px; font-weight:bold; }
   .subtitle { text-align:center; font-family:'Caveat',cursive; font-size:1.6em; color:goldenrod; margin:0; padding-bottom:8px; font-weight:bold; line-height:1.35; white-space:pre-line; }
@@ -28,7 +29,6 @@
   @keyframes textFlash { 0% { color:goldenrod; } 100% { color:transparent; } }
   @keyframes starFlash { 0% { opacity:1; } 100% { opacity:0; } }
 
-  .table-wrap { width:100%; }
   table { border-collapse:collapse; width:100%; }
   th, td { border:1px solid #ccc; padding:6px; text-align:center; vertical-align:middle; }
 
@@ -98,24 +98,22 @@ Keep daily records of your Habits by checking the circles.</div>
   </div>
 </div>
 
-<div class="table-wrap">
-  <table id="trackerTable">
-    <thead>
-      <tr>
-        <th>Day</th>
-        <th>Sleep 😴</th>
-        <th>Meals 🥗</th>
-        <th>Habit ⏰</th>
-        <th>Mindful 🙏</th>
-        <th>Movement 🏃‍♀️</th>
-        <th>Water 💧</th>
-        <th>Journal ✍️</th>
-        <th>Daily Motivations</th>
-      </tr>
-    </thead>
-    <tbody id="body"></tbody>
-  </table>
-</div>
+<table id="trackerTable">
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>Sleep 😴</th>
+      <th>Meals 🥗</th>
+      <th>Habit ⏰</th>
+      <th>Mindful 🙏</th>
+      <th>Movement 🏃‍♀️</th>
+      <th>Water 💧</th>
+      <th>Journal ✍️</th>
+      <th>Daily Motivations</th>
+    </tr>
+  </thead>
+  <tbody id="body"></tbody>
+</table>
 
 <script>
 /* -------------------------
