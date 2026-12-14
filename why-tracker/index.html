@@ -143,13 +143,23 @@
     font-size:15px;
     color:var(--dark-blue);
     font-weight:700;
-    margin-bottom:6px;
+    margin-bottom:2px;
+  }
+
+  .goal-tagline{
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:14px;
+    font-style:italic;
+    font-weight:700;
+    color:#9a7714;
+    margin-bottom:4px;
+    line-height:1.2;
   }
 
   /* Date inputs (Calibri, black) */
   .date-input{
     width:88%;
-    margin:6px 0 8px;
+    margin:4px 0 8px;
     font-family:Calibri, "Segoe UI", Arial, sans-serif;
     font-size:14px;
     color:#000;
@@ -177,13 +187,13 @@
     position:relative;
   }
 
-  /* Crossed flags inside the goal preview until upload */
+  /* Crossed flags inside the goal preview - 30% opacity until upload */
   .flags-svg {
     position:absolute;
     inset:0;
     width:100%;
     height:100%;
-    opacity:0.55;
+    opacity:0.30;
     z-index:1;
     pointer-events:none;
     display:flex;
@@ -435,6 +445,7 @@
       <!-- Block 3: Goal with crossed checkered flags canvas until upload -->
       <div class="photo-block" id="block3">
         <div class="block-title">Goal Date</div>
+        <div class="goal-tagline">Claim Your Victory</div>
         <input class="date-input" id="date3" type="text" placeholder="Type goal date" />
 
         <div class="preview" id="preview3" aria-live="polite" aria-label="Goal preview area">
