@@ -71,6 +71,54 @@
     padding:6px 10px;
   }
 
+  /* Tracker action bar */
+  .tracker-actions{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+    padding:10px 12px;
+    background:#f7f9ff;
+    border:2px solid var(--gold-rich);
+    border-radius:6px;
+  }
+  .action-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+  }
+  .action-btn{
+    background:var(--dark-blue);
+    color:var(--gold-bright);
+    border:2px solid var(--gold-rich);
+    border-radius:6px;
+    padding:7px 14px;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .action-btn:hover{
+    background:#173d75;
+  }
+  .action-btn.reset-btn{
+    background:#ffffff;
+    color:#8b1e1e;
+    border-color:#8b1e1e;
+  }
+  .action-btn.reset-btn:hover{
+    background:#fff3f3;
+  }
+  .save-status{
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:15px;
+    font-weight:700;
+    color:var(--dark-blue);
+  }
+
   /* Top photo blocks container */
   .top-row-blocks{
     display:flex;
@@ -143,13 +191,14 @@
     justify-content:center;
   }
 
-  /* uploaded image sits above flags */
+  /* uploaded image sits centered above flags */
   .preview img.uploaded {
     position:relative;
     z-index:3;
     max-width:100%;
     max-height:100%;
-    object-fit:cover;
+    margin:auto;
+    object-fit:contain;
     display:none;
   }
 
@@ -290,6 +339,7 @@
   @page { size: A4 portrait; margin: 12mm; }
   @media print {
     html,body{width:210mm;height:297mm;margin:0;padding:0;}
+    .tracker-actions{ display:none; }
     .outer-frame{
       margin:0;
       width:210mm;
@@ -326,6 +376,15 @@
       </div>
     </div>
 
+    <!-- Save & Reset controls -->
+    <div class="tracker-actions" aria-label="Tracker save and reset controls">
+      <div class="action-buttons">
+        <button type="button" class="action-btn" onclick="manualSaveProgress()">Save Progress</button>
+        <button type="button" class="action-btn reset-btn" onclick="resetTrackerProgress()">Reset</button>
+      </div>
+      <div class="save-status" id="saveStatus" aria-live="polite">Auto-save active</div>
+    </div>
+
     <!-- Top row: 3 photo blocks -->
     <div class="top-row-blocks" aria-label="Progress photo blocks">
 
@@ -334,7 +393,7 @@
         <div class="block-title">Today's Date</div>
         <input class="date-input" id="date1" type="text" placeholder="Type today's date (e.g. 2025-09-24)" />
 
-        <div class="preview" id="preview1">Post your image
+        <div class="preview" id="preview1"><span class="placeholder-label">Post your image</span>
           <img class="uploaded" alt="uploaded preview" />
         </div>
 
@@ -353,7 +412,7 @@
         <div class="block-title">Midway Date</div>
         <input class="date-input" id="date2" type="text" placeholder="Type midway date" />
 
-        <div class="preview" id="preview2">Post your image
+        <div class="preview" id="preview2"><span class="placeholder-label">Post your image</span>
           <img class="uploaded" alt="uploaded preview" />
         </div>
 
@@ -461,31 +520,103 @@
 </div> <!-- outer-frame -->
 
 <script>
-  // Keep track of objectURLs so we can revoke and avoid memory leaks
-  const previousURLs = {1:null,2:null,3:null};
+  const STORAGE_KEY = 'naturalBurnWhyTracker_v1';
+  const previousURLs = { 1: null, 2: null, 3: null };
+  const animationTimers = { 1: null, 2: null, 3: null };
+  const savedImages = { 1: null, 2: null, 3: null };
+  let statusTimeout = null;
 
-  function handleImage(evt, idx) {
-    const file = evt.target.files && evt.target.files[0];
-    if (!file) return;
+  function setStatusMessage(text, duration = 2500) {
+    const statusEl = document.getElementById('saveStatus');
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    if (statusTimeout) clearTimeout(statusTimeout);
+    if (duration > 0) {
+      statusTimeout = setTimeout(() => {
+        statusEl.textContent = 'Auto-save active';
+      }, duration);
+    }
+  }
 
-    const preview = document.getElementById('preview' + idx);
-    const uploaded = preview.querySelector('img.uploaded');
+  function showCelebration(idx, animate) {
     const stars = document.getElementById('stars' + idx);
     const msg = document.getElementById('msg' + idx);
 
-    // Revoke previous url if present
-    if (previousURLs[idx]) {
-      try { URL.revokeObjectURL(previousURLs[idx]); } catch(e){}
-      previousURLs[idx] = null;
+    if (animationTimers[idx]) {
+      clearTimeout(animationTimers[idx]);
+      animationTimers[idx] = null;
     }
 
-    // Set uploaded preview
-    const url = URL.createObjectURL(file);
-    previousURLs[idx] = url;
-    uploaded.src = url;
-    uploaded.style.display = 'block';
+    if (stars) {
+      stars.style.display = 'flex';
+      const starEls = stars.querySelectorAll('.star');
+      starEls.forEach((s) => {
+        if (animate) {
+          s.style.animation = 'none';
+          void s.offsetWidth;
+          if (s.classList.contains('a')) {
+            s.style.animation = 'starFlashA 1s infinite';
+            s.style.animationDelay = '0s';
+          } else {
+            s.style.animation = 'starFlashB 1s infinite';
+            s.style.animationDelay = '0.35s';
+          }
+        } else {
+          s.style.animation = 'none';
+          s.style.opacity = '1';
+          if (s.classList.contains('a')) {
+            s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-bright').trim();
+          } else {
+            s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-rich').trim();
+          }
+        }
+      });
+    }
 
-    // If this is the Goal block, hide the subliminal flags now
+    if (msg) {
+      msg.style.display = 'block';
+      msg.classList.remove('flash-animate');
+      if (animate) {
+        void msg.offsetWidth;
+        msg.classList.add('flash-animate');
+      }
+    }
+
+    if (animate) {
+      animationTimers[idx] = setTimeout(() => {
+        if (stars) {
+          stars.querySelectorAll('.star').forEach((s) => {
+            s.style.animation = 'none';
+            s.style.opacity = '1';
+            if (s.classList.contains('a')) {
+              s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-bright').trim();
+            } else {
+              s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-rich').trim();
+            }
+          });
+        }
+        if (msg) {
+          msg.classList.remove('flash-animate');
+        }
+      }, 8000);
+    }
+  }
+
+  function applyImageToBlock(idx, src, shouldAnimate) {
+    const preview = document.getElementById('preview' + idx);
+    if (!preview) return;
+    const uploaded = preview.querySelector('img.uploaded');
+    const placeholder = preview.querySelector('.placeholder-label');
+
+    if (placeholder) {
+      placeholder.style.display = 'none';
+    }
+
+    if (uploaded) {
+      uploaded.src = src;
+      uploaded.style.display = 'block';
+    }
+
     if (idx === 3) {
       const flags = document.getElementById('flagsSVG');
       if (flags) {
@@ -493,49 +624,203 @@
       }
     }
 
-    // Show stars and start their animations (only after upload)
-    if (stars) {
-      stars.style.display = 'flex';
-      const starEls = stars.querySelectorAll('.star');
-      starEls.forEach((s, i) => {
-        // assign animation names depending on class so each flashes slightly offset
-        if (s.classList.contains('a')) {
-          s.style.animation = 'starFlashA 1s infinite';
-        } else {
-          s.style.animation = 'starFlashB 1s infinite';
-          s.style.animationDelay = '0.35s';
-        }
-      });
-      // stop star animations after 8s and leave them visible static (gold)
-      setTimeout(() => {
-        starEls.forEach(s => {
-          s.style.animation = 'none';
-          s.style.opacity = '1';
-          // ensure final color set properly
-          if (s.classList.contains('a')) s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-bright').trim();
-          else s.style.color = getComputedStyle(document.documentElement).getPropertyValue('--gold-rich').trim();
-        });
-      }, 8000);
+    showCelebration(idx, shouldAnimate);
+  }
+
+  function clearImageBlock(idx) {
+    const preview = document.getElementById('preview' + idx);
+    const fileInput = document.getElementById('file' + idx);
+    const stars = document.getElementById('stars' + idx);
+    const msg = document.getElementById('msg' + idx);
+
+    if (animationTimers[idx]) {
+      clearTimeout(animationTimers[idx]);
+      animationTimers[idx] = null;
     }
 
-    // Show message box and animate it independently for 8s, then keep visible
+    if (previousURLs[idx]) {
+      try { URL.revokeObjectURL(previousURLs[idx]); } catch (e) {}
+      previousURLs[idx] = null;
+    }
+
+    savedImages[idx] = null;
+
+    if (fileInput) {
+      fileInput.value = '';
+    }
+
+    if (preview) {
+      const uploaded = preview.querySelector('img.uploaded');
+      const placeholder = preview.querySelector('.placeholder-label');
+      if (uploaded) {
+        uploaded.removeAttribute('src');
+        uploaded.style.display = 'none';
+      }
+      if (placeholder) {
+        placeholder.style.display = 'inline';
+      }
+    }
+
+    if (idx === 3) {
+      const flags = document.getElementById('flagsSVG');
+      if (flags) {
+        flags.style.display = 'flex';
+      }
+    }
+
+    if (stars) {
+      stars.style.display = 'none';
+      stars.querySelectorAll('.star').forEach((s) => {
+        s.style.animation = 'none';
+        s.style.opacity = '';
+        s.style.color = '';
+      });
+    }
+
     if (msg) {
-      msg.style.display = 'block';
-      // restart animation
+      msg.style.display = 'none';
       msg.classList.remove('flash-animate');
-      void msg.offsetWidth;
-      msg.classList.add('flash-animate');
-      setTimeout(() => {
-        msg.classList.remove('flash-animate');
-      }, 8000);
     }
   }
 
-  // Default today's date in date1 (editable)
-  (function setToday(){
-    const el = document.getElementById('date1');
-    if (el) el.value = new Date().toLocaleDateString();
-  })();
+  function saveTrackerData(feedbackText) {
+    try {
+      const dates = {
+        1: document.getElementById('date1') ? document.getElementById('date1').value : '',
+        2: document.getElementById('date2') ? document.getElementById('date2').value : '',
+        3: document.getElementById('date3') ? document.getElementById('date3').value : ''
+      };
+      const answers = [...document.querySelectorAll('textarea.answer')].map((ta) => ta.value);
+      const payload = {
+        dates,
+        answers,
+        images: {
+          1: savedImages[1],
+          2: savedImages[2],
+          3: savedImages[3]
+        }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (feedbackText) {
+        setStatusMessage(feedbackText);
+      }
+    } catch (e) {
+      setStatusMessage('Save limit reached (large image)', 3500);
+    }
+  }
+
+  function manualSaveProgress() {
+    saveTrackerData('Saved!');
+  }
+
+  function resetTrackerProgress() {
+    const confirmed = window.confirm('Are you sure you want to reset and clear all saved WHY Tracker answers, dates, and uploaded pictures?');
+    if (!confirmed) return;
+
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+
+    [1, 2, 3].forEach((idx) => {
+      const dateEl = document.getElementById('date' + idx);
+      if (dateEl) {
+        dateEl.value = idx === 1 ? new Date().toLocaleDateString() : '';
+      }
+      clearImageBlock(idx);
+    });
+
+    document.querySelectorAll('textarea.answer').forEach((ta) => {
+      ta.value = '';
+    });
+
+    saveTrackerData('Reset complete');
+  }
+
+  function handleImage(evt, idx) {
+    const file = evt.target.files && evt.target.files[0];
+    if (!file) return;
+
+    if (previousURLs[idx]) {
+      try { URL.revokeObjectURL(previousURLs[idx]); } catch (e) {}
+      previousURLs[idx] = null;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    previousURLs[idx] = objectUrl;
+    applyImageToBlock(idx, objectUrl, true);
+
+    const reader = new FileReader();
+    reader.onload = function(loadEvt) {
+      savedImages[idx] = loadEvt.target && loadEvt.target.result ? loadEvt.target.result : null;
+      saveTrackerData('Auto-saved photo');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadTrackerData() {
+    const date1El = document.getElementById('date1');
+    let hasSaved = false;
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (data && typeof data === 'object') {
+          hasSaved = true;
+
+          if (data.dates && typeof data.dates === 'object') {
+            [1, 2, 3].forEach((idx) => {
+              const el = document.getElementById('date' + idx);
+              if (el && typeof data.dates[idx] === 'string') {
+                el.value = data.dates[idx];
+              }
+            });
+          }
+
+          if (Array.isArray(data.answers)) {
+            const textareas = document.querySelectorAll('textarea.answer');
+            textareas.forEach((ta, i) => {
+              if (typeof data.answers[i] === 'string') {
+                ta.value = data.answers[i];
+              }
+            });
+          }
+
+          if (data.images && typeof data.images === 'object') {
+            [1, 2, 3].forEach((idx) => {
+              const imgData = data.images[idx];
+              if (typeof imgData === 'string' && imgData.length > 0) {
+                savedImages[idx] = imgData;
+                applyImageToBlock(idx, imgData, false);
+              }
+            });
+          }
+        }
+      }
+    } catch (e) {}
+
+    if (!hasSaved && date1El && !date1El.value) {
+      date1El.value = new Date().toLocaleDateString();
+    }
+  }
+
+  function attachAutoSaveListeners() {
+    [1, 2, 3].forEach((idx) => {
+      const dateEl = document.getElementById('date' + idx);
+      if (dateEl) {
+        dateEl.addEventListener('input', () => saveTrackerData());
+        dateEl.addEventListener('change', () => saveTrackerData());
+      }
+    });
+
+    document.querySelectorAll('textarea.answer').forEach((ta) => {
+      ta.addEventListener('input', () => saveTrackerData());
+      ta.addEventListener('change', () => saveTrackerData());
+    });
+  }
+
+  loadTrackerData();
+  attachAutoSaveListeners();
 </script>
 
 </body>
