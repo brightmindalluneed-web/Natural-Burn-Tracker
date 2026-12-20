@@ -6,16 +6,16 @@
   <title>The Natural Burn Blueprint — Sunday Prep &amp; Shopping List Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0f2b54;
       --gold: #D4AF37;
-      --text: #1f2937;
-      --muted: #4b5563;
-      --border: #9ca3af;
+      --text: #000000;
+      --muted: #111111;
+      --border: #6b7280;
       --tip-bg: #fdecec;
-      --tip-text: #c92a2a;
+      --tip-text: #b91c1c;
     }
 
     @page {
@@ -35,8 +35,11 @@
       background: #ffffff;
       color: var(--text);
       font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 10.4px;
-      line-height: 1.3;
+      font-size: 10.8px;
+      font-weight: 500;
+      line-height: 1.32;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .page {
@@ -69,7 +72,7 @@
     .subtitle {
       text-align: center;
       font-size: 14.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--navy);
       margin: 0 0 3px;
       white-space: pre;
@@ -78,7 +81,8 @@
     .lead {
       text-align: center;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 10.4px;
+      font-weight: 500;
       max-width: 680px;
       margin: 0 auto 8px;
     }
@@ -92,7 +96,7 @@
       background: var(--navy);
       color: var(--gold);
       font-weight: 700;
-      font-size: 11px;
+      font-size: 11.2px;
       padding: 4px 10px;
       margin: 7px 0 4px;
       letter-spacing: 0.25px;
@@ -108,6 +112,12 @@
       position: relative;
       padding-left: 17px;
       margin-bottom: 2.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .checklist li strong {
+      font-weight: 700;
     }
 
     .checklist li::before {
@@ -117,13 +127,15 @@
       top: -0.5px;
       font-size: 11.5px;
       color: var(--navy);
+      font-weight: 600;
     }
 
     table.shopping-table {
       width: 100%;
       border-collapse: collapse;
       margin: 3px 0 6px;
-      font-size: 10px;
+      font-size: 10.4px;
+      font-weight: 500;
     }
 
     table.shopping-table th,
@@ -131,15 +143,16 @@
       border: 1px solid var(--border);
       padding: 3px 7px;
       height: 18px;
+      color: var(--text);
     }
 
     table.shopping-table th {
       background: #f3f4f6;
-      color: var(--muted);
-      font-weight: 600;
+      color: #111111;
+      font-weight: 700;
       text-align: left;
       text-transform: uppercase;
-      font-size: 9.5px;
+      font-size: 9.8px;
     }
 
     table.shopping-table th.check-col,
@@ -159,7 +172,7 @@
       font-weight: 700;
       color: var(--navy);
       margin: 2px 0 2px;
-      font-size: 10px;
+      font-size: 10.4px;
     }
 
     .pro-tip {
@@ -167,7 +180,7 @@
       background: var(--tip-bg);
       color: var(--tip-text);
       font-weight: 600;
-      font-size: 10px;
+      font-size: 10.4px;
       text-align: center;
       padding: 6px 10px;
       border-radius: 3px;
