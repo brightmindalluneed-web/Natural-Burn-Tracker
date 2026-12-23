@@ -13,15 +13,15 @@
       --gold: #D4AF37;
       --text: #000000;
       --muted: #111111;
-      --border: #6b7280;
+      --border: #9ca3af;
       --callout-bg: #f4f6fa;
-      --tip-bg: #fdecec;
+      --card-bg: #f9fafb;
       --tip-text: #b91c1c;
     }
 
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm;
+      margin: 8mm 10mm;
     }
 
     * {
@@ -36,23 +36,23 @@
 
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 20px 14px;
       background: #dfe3e8;
       color: var(--text);
       font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-      font-size: 14px;
+      font-size: 12.6px;
       font-weight: 500;
-      line-height: 1.48;
+      line-height: 1.42;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     .page {
       width: 100%;
-      max-width: 794px; /* ~A4 width at 96 DPI */
-      min-height: 1123px; /* ~A4 height at 96 DPI */
+      max-width: 794px;
+      min-height: 1123px;
       margin: 0 auto !important;
-      padding: 36px 44px;
+      padding: 24px 32px;
       background: #ffffff;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
       display: flex;
@@ -61,10 +61,10 @@
 
     .hero-bar {
       background: var(--navy);
-      border-radius: 10px;
-      padding: 16px 24px 12px;
+      border-radius: 8px;
+      padding: 10px 20px 8px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -72,8 +72,8 @@
     .hero-title {
       margin: 0;
       font-family: 'Alex Brush', cursive;
-      font-size: 52px;
-      line-height: 1.05;
+      font-size: 46px;
+      line-height: 1.02;
       font-weight: 400;
       color: var(--gold);
       letter-spacing: 0.4px;
@@ -81,86 +81,70 @@
 
     .subtitle {
       text-align: center;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--navy);
-      margin: 0 0 4px;
+      margin: 0 0 2px;
     }
 
     .tagline {
       text-align: center;
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
-      margin: 0 0 16px;
+      margin: 0 0 11px;
     }
 
     .lead {
-      border-left: 4px solid var(--tip-text);
+      border-left: 3.5px solid var(--tip-text);
       background: var(--callout-bg);
-      padding: 12px 16px;
+      padding: 8px 12px;
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 12.2px;
       font-weight: 500;
-      margin: 0 0 20px;
-      border-radius: 0 6px 6px 0;
+      margin: 0 0 12px;
+      border-radius: 0 5px 5px 0;
     }
 
-    section {
-      margin-bottom: 18px;
+    .section-card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      margin-bottom: 10px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    .step-bar {
-      background: var(--navy);
-      color: var(--gold);
-      font-weight: 700;
+    .section-heading {
+      margin: 0 0 6px;
       font-size: 14px;
-      padding: 8px 16px;
-      margin: 0 0 12px;
-      letter-spacing: 0.4px;
-      border-radius: 4px;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 18px;
-      background: #ffffff;
-    }
-
-    .card-title {
-      margin: 0 0 8px;
-      font-size: 15px;
       font-weight: 700;
       color: var(--navy);
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 5px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
     }
 
     .checklist {
       list-style: none;
       margin: 0;
-      padding: 0 2px;
+      padding: 0;
     }
 
     .checklist li {
       position: relative;
-      padding-left: 20px;
-      margin-bottom: 8px;
+      padding-left: 16px;
+      margin-bottom: 5px;
       color: var(--text);
       font-weight: 500;
+      border-bottom: 1px dotted #e5e7eb;
+      padding-bottom: 4px;
     }
 
     .checklist li:last-child {
       margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .checklist li strong {
@@ -171,23 +155,20 @@
     .checklist li::before {
       content: "•";
       position: absolute;
-      left: 4px;
+      left: 2px;
       top: -1px;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--gold);
       font-weight: 700;
     }
 
-    .pro-tip {
+    .footer-note {
       margin-top: auto;
-      background: var(--tip-bg);
-      color: var(--tip-text);
-      font-weight: 600;
-      font-size: 13.5px;
+      padding-top: 10px;
       text-align: center;
-      padding: 14px 18px;
-      border-radius: 6px;
-      border: 1px solid #f5c2c2;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -219,46 +200,51 @@
     <p class="tagline">Tools for an Efficient 15-Minute Meal Prep</p>
 
     <p class="lead">
-      Speed and consistency rely on having the right equipment. Before your first prep session, gather your
-      essential tools so you don't waste time searching for containers or blades.
+      Speed and consistency rely on having the right equipment. Before your first meal prep session, ensure you
+      have these essential tools ready. Time spent searching for containers is time wasted!
     </p>
 
-    <section>
-      <div class="step-bar">ESSENTIAL KITCHEN TOOLS</div>
-      <div class="stack">
-        <div class="card">
-          <h2 class="card-title">Cutting &amp; Prep</h2>
-          <ul class="checklist">
-            <li><strong>Chef's Knife:</strong> A sharp, large chef's knife is non-negotiable for fast, safe chopping.</li>
-            <li><strong>Cutting Boards:</strong> Keep at least two—one dedicated to proteins and one for produce/herbs.</li>
-            <li><strong>Vegetable Peeler &amp; Grater:</strong> Speeds up carrots, zucchini, ginger, and citrus zest.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Cooking &amp; Measuring</h2>
-          <ul class="checklist">
-            <li><strong>Measuring Cups &amp; Spoons:</strong> Keeps portions and dressing ratios consistent.</li>
-            <li><strong>Sheet Pans &amp; Parchment:</strong> Roast proteins and veggies in one batch with easy cleanup.</li>
-            <li><strong>Large Pot or Dutch Oven:</strong> Ideal for grains, broths, and batch steaming.</li>
-          </ul>
-        </div>
-      </div>
+    <section class="section-card">
+      <h2 class="section-heading">Essential Kitchen Tools</h2>
+      <ul class="checklist">
+        <li><strong>Chef's Knife:</strong> A sharp, large chef's knife is non-negotiable for safe and quick chopping.</li>
+        <li><strong>Cutting Boards:</strong> At least two large, non-slip boards (one for raw meat/fish, one for produce).</li>
+        <li><strong>Large Mixing Bowls:</strong> Essential for washing leafy greens and tossing vegetables with oil/seasoning.</li>
+        <li><strong>Salad Spinner:</strong> The fastest way to dry leafy greens, crucial for preventing spoilage.</li>
+        <li><strong>Digital Scale:</strong> For accurate portion control, especially for proteins and complex carbs.</li>
+        <li><strong>Large Baking Sheets:</strong> Two are ideal for roasting multiple vegetables/proteins simultaneously.</li>
+      </ul>
     </section>
 
-    <section>
-      <div class="step-bar">STORAGE &amp; PORTION CONTAINERS</div>
-      <div class="card">
-        <ul class="checklist">
-          <li><strong>Glass Meal-Prep Containers:</strong> Stackable, oven/microwave-safe sizes for 3–4 day meals.</li>
-          <li><strong>Airtight Mason Jars or Dressing Bottles:</strong> Great for overnight oats, salads, and marinades.</li>
-          <li><strong>Labels &amp; Marker:</strong> Date every container so nothing gets forgotten in the back of the fridge.</li>
-        </ul>
-      </div>
+    <section class="section-card">
+      <h2 class="section-heading">Storage &amp; Portioning</h2>
+      <ul class="checklist">
+        <li><strong>Meal Prep Containers:</strong> 10–14 stackable containers with airtight lids (glass preferred for reheating).</li>
+        <li><strong>Small Jars/Containers:</strong> For individual servings of sauces, dressings, or nuts/seeds.</li>
+        <li><strong>Ziploc/Freezer Bags:</strong> For storing frozen meats, fish, or vegetable scraps for broth.</li>
+        <li><strong>Aluminum Foil/Parchment Paper:</strong> For easy cleanup on baking sheets.</li>
+      </ul>
     </section>
 
-    <div class="pro-tip">
-      TIP: Keep your top 3 daily tools in one visible drawer or counter caddy so your 15-minute reset stays effortless.
-    </div>
+    <section class="section-card">
+      <h2 class="section-heading">Optional Power Tools</h2>
+      <ul class="checklist">
+        <li><strong>High-Speed Blender:</strong> For protein shakes, smoothies, and homemade dressings.</li>
+        <li><strong>Food Processor:</strong> Speeds up chopping large batches of herbs or making sauces/dips.</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-heading">Cleaning &amp; Prep Agents</h2>
+      <ul class="checklist">
+        <li><strong>White Vinegar:</strong> Essential for effectively washing and preserving leafy greens (as noted in the Masterclass).</li>
+        <li><strong>Lemon Juice:</strong> Used for hydration and adding flavor to vegetables.</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">
+      Invest in these tools once, and the time savings will pay you back every week.
+    </p>
   </main>
 </body>
 </html>
