@@ -21,7 +21,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 7mm 9mm;
+      margin: 10mm 12mm;
     }
 
     * {
@@ -33,29 +33,33 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #ffffff;
+      background: #e5e7eb;
       color: var(--text);
       font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-      font-size: 10.6px;
+      font-size: 11.5px;
       font-weight: 500;
-      line-height: 1.36;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     .page {
-      width: 100%;
-      max-width: 192mm;
-      margin: 0 auto;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 12mm 14mm;
       background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
     }
 
     .hero-bar {
       background: var(--navy);
       border-radius: 10px;
-      padding: 8px 18px 6px;
+      padding: 14px 20px 10px;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -63,8 +67,8 @@
     .hero-title {
       margin: 0;
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(32px, 5.2vw, 42px);
-      line-height: 1.02;
+      font-size: 46px;
+      line-height: 1.05;
       font-weight: 400;
       color: var(--gold);
       letter-spacing: 0.4px;
@@ -72,32 +76,33 @@
 
     .subtitle {
       text-align: center;
-      font-size: 14.5px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--navy);
-      margin: 0 0 2px;
+      margin: 0 0 4px;
     }
 
     .tagline {
       text-align: center;
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
-      margin: 0 0 6px;
+      margin: 0 0 14px;
     }
 
     .lead {
-      border-left: 3px solid var(--tip-text);
+      border-left: 4px solid var(--tip-text);
       background: var(--callout-bg);
-      padding: 6px 10px;
+      padding: 10px 14px;
       color: var(--text);
-      font-size: 10.2px;
+      font-size: 11.5px;
       font-weight: 500;
-      margin: 0 0 8px;
-      border-radius: 0 4px 4px 0;
+      margin: 0 0 18px;
+      border-radius: 0 6px 6px 0;
     }
 
     section {
+      margin-bottom: 16px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -106,24 +111,51 @@
       background: var(--navy);
       color: var(--gold);
       font-weight: 700;
-      font-size: 11px;
-      padding: 4px 10px;
-      margin: 7px 0 5px;
-      letter-spacing: 0.25px;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      margin: 0 0 12px;
+      letter-spacing: 0.4px;
+      border-radius: 4px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: #ffffff;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
     }
 
     .checklist {
       list-style: none;
-      margin: 0 0 5px;
-      padding: 0 4px;
+      margin: 0;
+      padding: 0 2px;
     }
 
     .checklist li {
       position: relative;
-      padding-left: 17px;
-      margin-bottom: 3.5px;
+      padding-left: 18px;
+      margin-bottom: 8px;
       color: var(--text);
       font-weight: 500;
+    }
+
+    .checklist li:last-child {
+      margin-bottom: 0;
     }
 
     .checklist li strong {
@@ -134,44 +166,38 @@
     .checklist li::before {
       content: "•";
       position: absolute;
-      left: 4px;
-      top: 0;
-      font-size: 12px;
+      left: 3px;
+      top: -1px;
+      font-size: 14px;
       color: var(--gold);
       font-weight: 700;
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 9px;
-      background: #ffffff;
-    }
-
-    .card-title {
-      margin: 0 0 4px;
-      font-size: 10.8px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
     .pro-tip {
-      margin-top: 8px;
+      margin-top: auto;
       background: var(--tip-bg);
       color: var(--tip-text);
       font-weight: 600;
-      font-size: 10.2px;
+      font-size: 11.5px;
       text-align: center;
-      padding: 6px 10px;
-      border-radius: 4px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      border: 1px solid #f5c2c2;
       break-inside: avoid;
       page-break-inside: avoid;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        width: 100%;
+        min-height: 277mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
@@ -191,7 +217,7 @@
 
     <section>
       <div class="step-bar">ESSENTIAL KITCHEN TOOLS</div>
-      <div class="two-col">
+      <div class="stack">
         <div class="card">
           <h2 class="card-title">Cutting &amp; Prep</h2>
           <ul class="checklist">
@@ -213,11 +239,13 @@
 
     <section>
       <div class="step-bar">STORAGE &amp; PORTION CONTAINERS</div>
-      <ul class="checklist">
-        <li><strong>Glass Meal-Prep Containers:</strong> Stackable, oven/microwave-safe sizes for 3–4 day meals.</li>
-        <li><strong>Airtight Mason Jars or Dressing Bottles:</strong> Great for overnight oats, salads, and marinades.</li>
-        <li><strong>Labels &amp; Marker:</strong> Date every container so nothing gets forgotten in the back of the fridge.</li>
-      </ul>
+      <div class="card">
+        <ul class="checklist">
+          <li><strong>Glass Meal-Prep Containers:</strong> Stackable, oven/microwave-safe sizes for 3–4 day meals.</li>
+          <li><strong>Airtight Mason Jars or Dressing Bottles:</strong> Great for overnight oats, salads, and marinades.</li>
+          <li><strong>Labels &amp; Marker:</strong> Date every container so nothing gets forgotten in the back of the fridge.</li>
+        </ul>
+      </div>
     </section>
 
     <div class="pro-tip">
