@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Natural Burn Blueprint — Habits Score Card</title>
+
+<!-- Google Fonts: Alex Brush (Title) + Plus Jakarta Sans (Body) -->
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0f2b54;
+    --gold: #D4AF37;
+    --gold-border: #C9A33B;
+    --bg-tint: #f4f7fc;
+    --text-dark: #11223d;
+    --line-light: #c8d1e0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: #eef1f6;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    color: var(--text-dark);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* A4 Single-Page Container */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12px auto;
+    background: #ffffff;
+    padding: 8mm 10mm 7mm 10mm;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Checkered Navy-and-Gold Banner */
+  .banner-checker {
+    padding: 6px;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, var(--navy) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--navy) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--navy) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--navy) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    margin-bottom: 8px;
+  }
+
+  .banner-inner {
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    text-align: center;
+    padding: 10px 14px 9px 14px;
+  }
+
+  .banner-title {
+    font-family: 'Alex Brush', 'Brush Script MT', cursive;
+    font-size: 36pt;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1.08;
+    margin-bottom: 4px;
+  }
+
+  .banner-subtitle {
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #e6ecf5;
+    text-transform: uppercase;
+  }
+
+  /* Player Info Row */
+  .info-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--navy);
+  }
+
+  .info-grid td {
+    border: 1.5px solid var(--navy);
+    padding: 5px 8px;
+    vertical-align: top;
+    height: 13mm;
+    font-size: 7.2pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* Main Scorecard Header Strip */
+  .scorecard-bar {
+    background: var(--navy);
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 9px;
+    font-size: 8.5pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .scorecard-bar .target-par {
+    color: var(--gold);
+    font-size: 8pt;
+  }
+
+  /* 7-Day Scorecard Table */
+  table.scorecard {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid var(--navy);
+    margin-bottom: 7px;
+  }
+
+  table.scorecard th {
+    background: var(--bg-tint);
+    color: var(--navy);
+    font-size: 7pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 5px;
+    border: 1px solid var(--navy);
+    letter-spacing: 0.3px;
+  }
+
+  table.scorecard td {
+    border: 1px solid var(--line-light);
+    font-size: 7.8pt;
+    padding: 2px 5px;
+  }
+
+  /* Day block separators */
+  table.scorecard tbody.day-block tr:first-child td {
+    border-top: 1.5px solid var(--navy);
+  }
+
+  table.scorecard tbody.day-block tr:last-child td {
+    border-bottom: 1.5px solid var(--navy);
+  }
+
+  .col-day {
+    width: 7%;
+    background: var(--bg-tint);
+    color: var(--navy);
+    font-weight: 800;
+    text-align: center;
+    vertical-align: middle;
+    border-left: 1.5px solid var(--navy) !important;
+    border-right: 1px solid var(--navy) !important;
+  }
+
+  .col-date {
+    width: 11%;
+    border-right: 1px solid var(--navy) !important;
+  }
+
+  .col-meal {
+    width: 11%;
+    border-right: 1px solid var(--navy) !important;
+    height: 7.4mm;
+  }
+
+  .col-notes {
+    width: 58%;
+    border-right: 1px solid var(--navy) !important;
+    height: 7.4mm;
+  }
+
+  .col-par {
+    width: 6%;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 800;
+    font-size: 8.5pt;
+    color: var(--gold-border);
+    border-right: 1px solid var(--navy) !important;
+  }
+
+  .col-score {
+    width: 7%;
+    text-align: center;
+    vertical-align: middle;
+    border-right: 1.5px solid var(--navy) !important;
+  }
+
+  /* Weekly Total Row */
+  tr.total-row td {
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 800;
+    padding: 5px 8px;
+    border: 1.5px solid var(--navy);
+  }
+
+  tr.total-row .total-label {
+    text-align: right;
+    letter-spacing: 0.4px;
+  }
+
+  tr.total-row .total-par {
+    text-align: center;
+    color: var(--gold);
+    font-size: 9pt;
+  }
+
+  tr.total-row .total-score {
+    background: var(--navy);
+  }
+
+  /* Scoring Key & Motivation */
+  .scoring-key {
+    font-size: 7.6pt;
+    line-height: 1.38;
+    text-align: center;
+    color: var(--text-dark);
+    margin: 4px 0 6px 0;
+  }
+
+  .motivation-line {
+    font-size: 7.9pt;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  /* Signature Box (Now ABOVE the Footer Line) */
+  .signature-grid {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .signature-grid td {
+    border: 1.5px solid var(--navy);
+    padding: 5px 8px;
+    vertical-align: top;
+    height: 15mm;
+    font-size: 7pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* Footer / Page Number Line (Now BELOW the Signature Box) */
+  .page-footer {
+    border-top: 1px solid var(--line-light);
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7pt;
+    color: #5a6b84;
+  }
+
+  /* Print Rules — Locks to 1 Single A4 Page */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff;
+    }
+    .sheet {
+      margin: 0;
+      width: 210mm;
+      height: 297mm;
+      box-shadow: none;
+      page-break-after: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="top-content">
+
+    <!-- Checkered Navy & Gold Banner -->
+    <div class="banner-checker">
+      <div class="banner-inner">
+        <h1 class="banner-title">The Natural Burn Blueprint Habits Score Card</h1>
+        <p class="banner-subtitle">7-Day Daily Nutrition, Meal Timing &amp; Habit Log &bull; Companion to the 21-Day Tracker</p>
+      </div>
+    </div>
+
+    <!-- Player Info Row -->
+    <table class="info-grid">
+      <tr>
+        <td style="width: 34%;">Player / Name:</td>
+        <td style="width: 24%;">Cycle Dates:</td>
+        <td style="width: 42%;">My "Why" What Do You Want?</td>
+      </tr>
+    </table>
+
+    <!-- Scorecard Header Strip -->
+    <div class="scorecard-bar">
+      <span>7-DAY SCORECARD (DAYS 1&ndash;7)</span>
+      <span class="target-par">TARGET PAR: 5 PTS / DAY &bull; 35 PTS / WEEK</span>
+    </div>
+
+    <!-- 7-Day Table -->
+    <table class="scorecard">
+      <thead>
+        <tr>
+          <th class="col-day">Day</th>
+          <th class="col-date">Date</th>
+          <th class="col-meal">Meal Times</th>
+          <th class="col-notes">General Notes &mdash; Food &amp; Drinks: What Did I Have Today?</th>
+          <th class="col-par">Par</th>
+          <th class="col-score">Score</th>
+        </tr>
+      </thead>
+
+      <!-- Day 1 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 1</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 2 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 2</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 3 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 3</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 4 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 4</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 5 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 5</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 6 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 6</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Day 7 -->
+      <tbody class="day-block">
+        <tr>
+          <td class="col-day" rowspan="3">DAY 7</td>
+          <td class="col-date" rowspan="3"></td>
+          <td class="col-meal"></td>
+          <td class="col-notes"></td>
+          <td class="col-par" rowspan="3">5</td>
+          <td class="col-score" rowspan="3"></td>
+        </tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+        <tr><td class="col-meal"></td><td class="col-notes"></td></tr>
+      </tbody>
+
+      <!-- Weekly Total -->
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="4" class="total-label">WEEKLY TOTAL (PAR 35)</td>
+          <td class="total-par">35</td>
+          <td class="total-score"></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- Scoring Key & Motivation -->
+    <p class="scoring-key">
+      <strong>Scoring Key:</strong> Award 1 point each for: (1) Planned Meal Times &bull; (2) Hydration &bull; (3) Whole Foods / Protein &bull; (4) Mindful Portions &bull; (5) Daily Movement.
+    </p>
+    <p class="motivation-line">
+      Keep Your Score Card up to date daily and tally the final score at the end of your successful Transformation Journey:<br>
+      <strong>This date is only determined by you! Then Reward Yourself</strong>
+    </p>
+
+  </div>
+
+  <!-- Bottom Area: Signature Box FIRST, Page Number Line BELOW -->
+  <div class="bottom-content">
+    <table class="signature-grid">
+      <tr>
+        <td style="width: 38%;">Player Signature</td>
+        <td style="width: 38%;">Accountability Partner (Attest)</td>
+        <td style="width: 24%;">Final Weekly Score</td>
+      </tr>
+    </table>
+
+    <div class="page-footer">
+      <span>The Natural Burn Blueprint &mdash; Official Habits Score Card</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
