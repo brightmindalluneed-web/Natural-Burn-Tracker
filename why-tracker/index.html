@@ -420,7 +420,7 @@
       <!-- Block 1 -->
       <div class="photo-block" id="block1">
         <div class="block-title">Today's Date</div>
-        <input class="date-input" id="date1" type="text" placeholder="Type today's date (e.g. 2025-09-24)" />
+        <input class="date-input" id="date1" type="text" placeholder="DD/MM/YYYY" readonly aria-label="Today's Date (automatic)" />
 
         <div class="preview" id="preview1"><span class="placeholder-label">Post your image</span>
           <img class="uploaded" alt="uploaded preview" />
@@ -646,6 +646,24 @@
   const savedImages = { 1: null, 2: null, 3: null };
   let statusTimeout = null;
 
+  function formatTodayDDMMYYYY(date = new Date()) {
+    const dd = String(date.getDate()).padStart(2, '0');
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const yyyy = date.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function syncTodayDateField(persistIfChanged = false) {
+    const date1El = document.getElementById('date1');
+    if (!date1El) return;
+    const todayStr = formatTodayDDMMYYYY();
+    const changed = date1El.value !== todayStr;
+    date1El.value = todayStr;
+    if (persistIfChanged && changed) {
+      saveTrackerData();
+    }
+  }
+
   function setStatusMessage(text, duration = 2500) {
     const statusEl = document.getElementById('saveStatus');
     if (!statusEl) return;
@@ -806,7 +824,7 @@
   function saveTrackerData(feedbackText) {
     try {
       const dates = {
-        1: document.getElementById('date1') ? document.getElementById('date1').value : '',
+        1: formatTodayDDMMYYYY(),
         2: document.getElementById('date2') ? document.getElementById('date2').value : '',
         3: document.getElementById('date3') ? document.getElementById('date3').value : ''
       };
@@ -830,6 +848,7 @@
   }
 
   function manualSaveProgress() {
+    syncTodayDateField(false);
     saveTrackerData('Saved!');
   }
 
@@ -844,7 +863,7 @@
     [1, 2, 3].forEach((idx) => {
       const dateEl = document.getElementById('date' + idx);
       if (dateEl) {
-        dateEl.value = idx === 1 ? new Date().toLocaleDateString() : '';
+        dateEl.value = idx === 1 ? formatTodayDDMMYYYY() : '';
       }
       clearImageBlock(idx);
     });
@@ -878,7 +897,6 @@
   }
 
   function loadTrackerData() {
-    const date1El = document.getElementById('date1');
     let hasSaved = false;
 
     try {
@@ -889,7 +907,7 @@
           hasSaved = true;
 
           if (data.dates && typeof data.dates === 'object') {
-            [1, 2, 3].forEach((idx) => {
+            [2, 3].forEach((idx) => {
               const el = document.getElementById('date' + idx);
               if (el && typeof data.dates[idx] === 'string') {
                 el.value = data.dates[idx];
@@ -919,13 +937,12 @@
       }
     } catch (e) {}
 
-    if (!hasSaved && date1El && !date1El.value) {
-      date1El.value = new Date().toLocaleDateString();
-    }
+    // Always keep Today's Date synced to the reader's live calendar date
+    syncTodayDateField(hasSaved);
   }
 
   function attachAutoSaveListeners() {
-    [1, 2, 3].forEach((idx) => {
+    [2, 3].forEach((idx) => {
       const dateEl = document.getElementById('date' + idx);
       if (dateEl) {
         dateEl.addEventListener('input', () => saveTrackerData());
@@ -941,6 +958,12 @@
 
   loadTrackerData();
   attachAutoSaveListeners();
+
+  window.addEventListener('focus', () => syncTodayDateField(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncTodayDateField(true);
+  });
+  setInterval(() => syncTodayDateField(true), 60 * 1000);
 </script>
 
 </body>
