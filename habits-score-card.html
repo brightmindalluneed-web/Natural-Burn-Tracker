@@ -136,17 +136,18 @@
     font-weight: 800;
     text-transform: uppercase;
     padding: 4px 5px;
-    border: 1px solid var(--navy);
+    border: 1.5px solid var(--navy);
     letter-spacing: 0.3px;
   }
 
+  /* Consistent solid dark line on all inner rows & columns */
   table.scorecard td {
-    border: 1px solid var(--line-light);
+    border: 1px solid var(--navy);
     font-size: 7.8pt;
     padding: 2px 5px;
   }
 
-  /* Day block separators */
+  /* Thick crisp border separating each Day block */
   table.scorecard tbody.day-block tr:first-child td {
     border-top: 1.5px solid var(--navy);
   }
@@ -163,24 +164,26 @@
     text-align: center;
     vertical-align: middle;
     border-left: 1.5px solid var(--navy) !important;
-    border-right: 1px solid var(--navy) !important;
+    border-right: 1.5px solid var(--navy) !important;
+    border-bottom: 1.5px solid var(--navy) !important;
   }
 
   .col-date {
     width: 11%;
-    border-right: 1px solid var(--navy) !important;
+    border-right: 1.5px solid var(--navy) !important;
+    border-bottom: 1.5px solid var(--navy) !important;
   }
 
   .col-meal {
     width: 11%;
     border-right: 1px solid var(--navy) !important;
-    height: 7.4mm;
+    height: 7.2mm;
   }
 
   .col-notes {
     width: 58%;
-    border-right: 1px solid var(--navy) !important;
-    height: 7.4mm;
+    border-right: 1.5px solid var(--navy) !important;
+    height: 7.2mm;
   }
 
   .col-par {
@@ -191,6 +194,7 @@
     font-size: 8.5pt;
     color: var(--gold-border);
     border-right: 1px solid var(--navy) !important;
+    border-bottom: 1.5px solid var(--navy) !important;
   }
 
   .col-score {
@@ -198,6 +202,7 @@
     text-align: center;
     vertical-align: middle;
     border-right: 1.5px solid var(--navy) !important;
+    border-bottom: 1.5px solid var(--navy) !important;
   }
 
   /* Weekly Total Row */
@@ -235,14 +240,14 @@
   }
 
   .motivation-line {
-    font-size: 7.9pt;
-    line-height: 1.35;
+    font-size: 9.9pt; /* +25% larger than 7.9pt */
+    line-height: 1.38;
     text-align: center;
     color: var(--text-dark);
     margin-bottom: 8px;
   }
 
-  /* Signature Box (Now ABOVE the Footer Line) */
+  /* Signature Box (ABOVE the Footer Line) */
   .signature-grid {
     width: 100%;
     border-collapse: collapse;
@@ -262,7 +267,7 @@
     letter-spacing: 0.3px;
   }
 
-  /* Footer / Page Number Line (Now BELOW the Signature Box) */
+  /* Footer / Page Number Line (BELOW the Signature Box) */
   .page-footer {
     border-top: 1px solid var(--line-light);
     padding-top: 4px;
